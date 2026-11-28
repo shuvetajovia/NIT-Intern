@@ -79,7 +79,7 @@ Flour uses perpetual weighted average: `(100 × 42 + 60 × 45) / 160 = ₹43.125
 
 **Must-have:** server-enforced roles; product/customer/material/BOM masters; mobile-friendly order entry; approval with stock checks; intra/interstate GST calculation and FY numbering; downloadable invoice PDF; atomic raw-to-finished production; planned/actual variance; source-linked stock ledger; sales/stock CSV exports.
 
-**Should-have:** suppliers and purchases; collections and outstanding with ageing; weighted-average costing and revised overheads; outward GST summary; 3% variance alerts; owner dashboard; read-only auditor; all ten report views export CSV and PDF; audit history and cancellation via credit notes.
+**Should-have:** suppliers and purchases; collections and outstanding with ageing; weighted-average costing and revised overheads; outward GST summary; 3% variance alerts; owner dashboard; read-only auditor; eleven report views export CSV and PDF, including credit notes; audit history and cancellation via credit notes.
 
 **Selected stretch:** orders captured while an already-open page is offline queue on that device and sync on reconnection under the same salesman; kg/g and L/ml conversions; cartons of 20 packets; batch and expiry recorded on production runs. These batch fields do not implement FEFO allocation.
 
@@ -106,7 +106,8 @@ See [DESIGN.md](docs/DESIGN.md) for the data model, transaction algorithm and va
 |---|---|
 | `domain.mjs` | Seed, roles, stock, production, valuation, tax and transaction rules |
 | `api.mjs` | Session cookies, authorization, idempotency and optimistic atomic persistence |
-| `page.mjs` | Responsive views, forms, offline queue, CSV/PDF generation |
+| `web/` | Readable HTML, CSS and JavaScript for views, forms, offline queue and exports |
+| `page.mjs` | Loads frontend assets for local serving and the Worker build |
 | `server.mjs` | Node HTTP server and SQLite adapter |
 | `drizzle/` | D1/SQLite schema migration |
 | `test/` | Independent benchmark and API tests |
