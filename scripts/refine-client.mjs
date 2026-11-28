@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+let p=readFileSync('page.mjs','utf8');
+const replace=(a,b)=>{if(!p.includes(a))throw Error('Expected source not found');p=p.replace(a,b)};
+replace("const reportNames=['Sales register'","const reportNames=['Credit notes','Sales register'");
+replace("const invoices=S.invoices.filter(i=>inRange(i)&&!i.cancelled),invAll=S.invoices.filter(i=>i.date.slice(0,10)<=to&&!i.cancelled);let heads,rows;", "const invoices=S.invoices.filter(inRange),credits=S.credits.filter(inRange),invAll=S.invoices.filter(i=>i.date.slice(0,10)<=to&&(!i.cancelledAt||i.cancelledAt.slice(0,10)>to));let heads,rows;\n if(report==='Credit notes'){heads=['Date','Credit note','Invoice','Customer','Reason','Total INR'];rows=credits.map(c=>[c.date.slice(0,10),c.number,S.invoices.find(i=>i.id===c.invoice)?.number,customer(c.customer),c.reason,(c.total/100).toFixed(2)])}");
+replace("(list.reduce((a,i)=>a+i[k],0)/100).toFixed(2)","((list.reduce((a,i)=>a+i[k],0)-credits.filter(c=>idx?c.igst>0:c.igst===0).reduce((a,c)=>a+c[k],0))/100).toFixed(2)");
+replace("GST is an outward-supplies working summary for accountant review.","Sales registers retain issued invoices. Credit notes are listed separately and deducted in GST by credit-note date. GST is an outward-supplies working summary for accountant review.");
+replace("JSON.stringify(a.input,null,2)","JSON.stringify({input:a.input,previous:a.previous},null,2)");
+replace("if(inv)buttons+='<button class=\"secondary\" data-invoice=\"'+inv.id+'\">Invoice PDF</button>';", "if(inv)buttons+='<button class=\"secondary\" data-invoice=\"'+inv.id+'\">Invoice PDF</button><button class=\"secondary\" data-share=\"'+inv.id+'\">Share summary</button>';");
+replace("document.querySelectorAll('[data-invoice]').forEach", "document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>{const i=S.invoices.find(i=>i.id===b.dataset.share);const text='Cauvery Snacks invoice '+i.number+' for '+customer(i.customer)+': '+money(i.total)+'. Please find the tax invoice PDF attached separately.';window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener,noreferrer')});\n document.querySelectorAll('[data-invoice]').forEach");
+writeFileSync('page.mjs',p);
