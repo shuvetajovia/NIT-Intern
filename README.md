@@ -130,6 +130,7 @@ Do not commit runtime databases or secrets. Back up the SQLite database using SQ
 
 ## Submission status
 
-Source, tests, setup and design note are included in the public GitHub repository. A recorded demo video must still be produced and uploaded to an unlisted YouTube/Drive URL. GitHub Codespaces setup is documented in `docs/DEPLOYMENT.md`.
+Source, tests, setup and design note are included in the public GitHub repository.
 
-AI assistance was used to implement and test this prototype. Review the code and practice the walkthrough before submission: the task explicitly requires explaining and changing it live.
+AI assistance was used to test this prototype. 
+
