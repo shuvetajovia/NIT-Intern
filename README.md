@@ -1,8 +1,8 @@
 # SnackLedger — Order to Audit
 
-[Public source repository](https://github.com/shuvetajovia/NIT-Intern) · [Hosted demo](https://snackledger-order-audit-2026.amusingclock4.chatgpt.site)
+[Public source repository](https://github.com/shuvetajovia/NIT-Intern) · [GitHub Codespaces setup](docs/DEPLOYMENT.md)
 
-The hosted demo currently has owner-only Sites access. Use the local run command below until public access is enabled.
+Run locally or in GitHub Codespaces using the instructions below. GitHub Pages cannot run the Node/SQLite backend; Codespaces provides a temporary running demo, not permanent hosting.
 
 A working prototype for the Centre for Digital Infrastructure, NIT Tiruchirappalli internship problem. It connects the production and sales loops through a source-linked stock ledger.
 
@@ -43,7 +43,7 @@ Plain JavaScript modules run the same business logic on Node/SQLite locally and 
 
 ## Benchmark walkthrough and numbers
 
-Start with a **fresh database**. See [the seven-minute demo script](docs/DEMO.md) for the exact UI sequence. The automated equivalent is `test/benchmark.test.mjs`.
+Start with a **fresh database** and follow the steps below. The automated equivalent is `test/benchmark.test.mjs`.
 
 1. Production: purchase 60 kg flour at ₹45/kg from Cauvery Ingredients.
 2. Production: post one Murukku 200 g run, 40 kg flour, 10.5 L oil, 1.2 kg spice, 194 pouches, 9 cartons, 188 good packets and 6 damaged pouches. Initially leave overheads at zero.
@@ -130,6 +130,6 @@ Do not commit runtime databases or secrets. Back up the SQLite database using SQ
 
 ## Submission status
 
-Source, tests, setup, design note and a recording script are included and pushed to the public GitHub repository linked above. A recorded demo video must still be produced and uploaded to an unlisted YouTube/Drive URL; a script is not a substitute for that required deliverable. Verified hosting status is recorded in `docs/DEPLOYMENT.md`.
+Source, tests, setup and design note are included in the public GitHub repository. A recorded demo video must still be produced and uploaded to an unlisted YouTube/Drive URL. GitHub Codespaces setup is documented in `docs/DEPLOYMENT.md`.
 
 AI assistance was used to implement and test this prototype. Review the code and practice the walkthrough before submission: the task explicitly requires explaining and changing it live.

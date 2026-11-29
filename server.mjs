@@ -2,6 +2,7 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync, mkdirSync } from "node:fs";
 import { createServer } from "node:http";
 import app from "./api.mjs";
+import { requestOrigin } from "./runtime.mjs";
 mkdirSync("data", { recursive: true });
 const sqlite = new DatabaseSync(process.env.DB_PATH || "data/factory.sqlite");
 sqlite.exec("PRAGMA journal_mode=WAL");
@@ -38,7 +39,7 @@ createServer(async (req, res) => {
       if (body.length > 1000000) throw Error("Request too large");
     }
     const result = await app.fetch(
-      new Request(`http://${req.headers.host}${req.url}`, {
+      new Request(`${requestOrigin(req.headers.host, process.env, port)}${req.url}`, {
         method: req.method,
         headers: req.headers,
         body: ["GET", "HEAD"].includes(req.method) ? undefined : body,

@@ -1,15 +1,39 @@
-# Deployment and verification
+# Run the demo on GitHub Codespaces
 
-The application is deployed at:
+The source is at https://github.com/shuvetajovia/NIT-Intern.
 
-https://snackledger-order-audit-2026.amusingclock4.chatgpt.site
+GitHub Pages is static hosting and cannot execute this Node.js server or its SQLite database. Use Codespaces for a temporary live demo on GitHub. It is a development environment, not always-on production hosting; when the codespace stops or times out, the link stops serving the app. Account usage limits/billing may apply.
 
-On 28 November 2026, Sites reported a successful deployment. The live `/health`, demo administrator login and D1 database read were independently verified. The database starts with the exact benchmark master data and no posted business transactions.
+1. Open the repository. Choose **Code > Codespaces > Create codespace on main**.
+2. In its terminal, run:
 
-The current Sites audience is owner-only. External reviewers cannot open it until the owner changes the audience to public or grants them access. The local run command remains available to every reviewer: `npm start` with Node 24+, or `docker compose up --build`.
+```sh
+nvm install 24
+nvm use 24
+npm test
+npm start
+```
 
-Use the credentials in README. Public access, if enabled, still presents the application's demo role login. Do not use real business or personal information.
+No npm install is needed: the app has no package dependencies.
 
-The source has a multi-commit Git history. The public submission repository is https://github.com/shuvetajovia/NIT-Intern. The authenticated push of `main` succeeded on 28 November 2026.
+3. Open the **Ports** tab. Port **3000** should appear; add it if it does not.
+4. Right-click port 3000 and choose **Port Visibility > Public** to let reviewers open it.
+5. Leave the port's backend protocol at **HTTP**. GitHub supplies an HTTPS public URL.
+6. Copy the forwarded URL ending in `app.github.dev` and open it.
+7. Log in as `admin`, `production`, `salesmanA`, `salesmanB`, `auditor` or `owner`. All demo accounts use `SnackDemo2026!`.
 
-Automated verification covers benchmark arithmetic, unit conversion, role permissions, rollback, duplicate dispatch, overpayment, cancellation, concurrent writes and idempotency. A generated invoice PDF was rendered and visually checked. The benchmark was also exercised through the browser: purchase, production, a 390-pixel mobile salesman order, approval, invoice PDF download, dispatch, shortage rejection, payment, overhead revision and month-end reports. The UI showed 88 packets, INR 3,875 outstanding and INR 31.14 per packet. Final desktop layout verification is included in the final check. The mandatory recorded and uploaded demo video is still outstanding.
+Keep `npm start` and the codespace running during review. To restart later, reopen the same codespace and run `nvm use 24` then `npm start`. Data is stored in `data/factory.sqlite` in that codespace; it is not committed to GitHub. A different/deleted codespace does not retain that database.
+
+The server automatically uses Codespaces' configured external HTTPS origin for request checks and secure cookies. For another reverse-proxy host, set `PUBLIC_ORIGIN=https://your-public-host` before starting.
+
+For a fresh benchmark recording, stop the server with Ctrl+C and use a new database filename:
+
+```sh
+DB_PATH=data/recording-1.sqlite npm start
+```
+
+No GitHub Pages configuration or Vercel deployment is needed. Do not select a static Pages deployment for this full-stack application.
+
+Official references:
+- https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+- https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace
