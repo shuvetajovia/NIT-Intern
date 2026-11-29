@@ -277,7 +277,7 @@ function overview() {
           "</small></div>",
       )
       .join("") +
-    '<div class="card hero"><div><span class="pill">LIVE FACTORY LEDGER</span><h2 style="margin:18px 0 0">Every packet has a story.</h2><p>Follow materials through production, dispatch and collections.</p></div><div><strong style="font-size:40px">' +
+    '</div><div class="card hero"><div><span class="pill">LIVE FACTORY LEDGER</span><h2 style="margin:18px 0 0">Every packet has a story.</h2><p>Follow materials through production, dispatch and collections.</p></div><div><strong style="font-size:40px">' +
     S.runs.length +
     '</strong><p>production batches posted</p></div></div><div class="grid"><section class="card"><h2>Production attention</h2>' +
     (alerts.length
@@ -1057,6 +1057,18 @@ async function sync() {
   }
   await refresh();
 }
+function ask(title, fields) {
+  return new Promise(resolve=>{
+    const dialog=document.createElement('dialog');
+    dialog.innerHTML='<form><h2>'+esc(title)+'</h2>'+fields+'<div class="actions"><button type="submit">Save</button><button type="button" class="secondary">Cancel</button></div></form>';
+    document.body.append(dialog);
+    const finish=result=>{dialog.close();dialog.remove();resolve(result)};
+    dialog.querySelector('form').onsubmit=e=>{e.preventDefault();finish(Object.fromEntries(new FormData(e.target)))};
+    dialog.querySelector('button[type=button]').onclick=()=>finish(null);
+    dialog.oncancel=e=>{e.preventDefault();finish(null)};
+    dialog.showModal();
+  });
+}
 function bind() {
   document.querySelectorAll("[data-tab]").forEach(
     (b) =>
@@ -1175,18 +1187,13 @@ function bind() {
     (b) =>
       (b.onclick = async () => {
         const o = S.orders.find((x) => x.id === b.dataset.edit);
-        const q = prompt("Revised packet quantity", o.lines[0].qty / 1000);
-        if (q === null) return;
-        const price = prompt(
-          "Price per packet before tax (₹)",
-          o.lines[0].price / 100,
-        );
-        if (price === null) return;
+        const p=await ask('Revise order',field('Packet quantity','quantity',o.lines[0].qty/1000,'number','min="1"')+field('Price per packet before tax (₹)','price',o.lines[0].price/100,'number','min="0.01" step="0.01"'));
+        if (!p) return;
         try {
           await action("editOrder", {
             id: o.id,
-            quantity: Number(q),
-            price: Math.round(Number(price) * 100),
+            quantity: Number(p.quantity),
+            price: Math.round(Number(p.price) * 100),
           });
         } catch {}
       }),
@@ -1195,16 +1202,13 @@ function bind() {
     (b) =>
       (b.onclick = async () => {
         const i = S.invoices.find((x) => x.id === b.dataset.pay);
-        const p = prompt(
-          "Payment received in ₹. Outstanding " + money(balance(i)),
-          4000,
-        );
-        if (p === null) return;
+        const p=await ask('Record payment', '<p>Outstanding '+money(balance(i))+'</p>'+field('Amount received (₹)','amount',Math.min(4000,balance(i)/100),'number','min="0.01" step="0.01"')+field('Payment reference','reference','Bank / cash receipt','text'));
+        if (!p) return;
         try {
           await action("payment", {
             invoice: i.id,
-            amount: Math.round(Number(p) * 100),
-            reference: "Bank / cash receipt",
+            amount: Math.round(Number(p.amount) * 100),
+            reference: p.reference,
           });
         } catch {}
       }),
@@ -1212,25 +1216,23 @@ function bind() {
   document.querySelectorAll("[data-cancel]").forEach(
     (b) =>
       (b.onclick = async () => {
-        const reason = prompt("Credit note reason");
-        if (!reason) return;
+        const p=await ask('Cancel with a credit note',field('Reason','reason','','text'));
+        if (!p) return;
         try {
-          await action("cancel", { id: b.dataset.cancel, reason });
+          await action("cancel", { id: b.dataset.cancel, reason:p.reason });
         } catch {}
       }),
   );
   document.querySelectorAll("[data-overhead]").forEach(
     (b) =>
       (b.onclick = async () => {
-        const l = prompt("Total labour for this run (₹)", 1200);
-        if (l === null) return;
-        const p = prompt("Total gas and power for this run (₹)", 600);
-        if (p === null) return;
+        const p=await ask('Revise run overheads',field('Total labour (₹)','labour',1200,'number','min="0" step="0.01"')+field('Total gas and power (₹)','power',600,'number','min="0" step="0.01"'));
+        if (!p) return;
         try {
           await action("overhead", {
             id: b.dataset.overhead,
-            labour: Math.round(Number(l) * 100),
-            power: Math.round(Number(p) * 100),
+            labour: Math.round(Number(p.labour) * 100),
+            power: Math.round(Number(p.power) * 100),
           });
         } catch {}
       }),

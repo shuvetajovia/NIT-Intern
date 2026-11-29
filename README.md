@@ -1,5 +1,9 @@
 # SnackLedger — Order to Audit
 
+[Public source repository](https://github.com/shuvetajovia/NIT-Intern) · [Hosted demo](https://snackledger-order-audit-2026.amusingclock4.chatgpt.site)
+
+The hosted demo currently has owner-only Sites access. Use the local run command below until public access is enabled.
+
 A working prototype for the Centre for Digital Infrastructure, NIT Tiruchirappalli internship problem. It connects the production and sales loops through a source-linked stock ledger.
 
 ## Run it
@@ -126,6 +130,6 @@ Do not commit runtime databases or secrets. Back up the SQLite database using SQ
 
 ## Submission status
 
-Source, tests, setup, design note and a recording script are included. A recorded demo video must still be produced and uploaded to an unlisted YouTube/Drive URL; a script is not a substitute for that required deliverable. The public GitHub repository requires an authenticated GitHub connection. Hosting status is recorded in `docs/DEPLOYMENT.md` once deployment is verified.
+Source, tests, setup, design note and a recording script are included and pushed to the public GitHub repository linked above. A recorded demo video must still be produced and uploaded to an unlisted YouTube/Drive URL; a script is not a substitute for that required deliverable. Verified hosting status is recorded in `docs/DEPLOYMENT.md`.
 
 AI assistance was used to implement and test this prototype. Review the code and practice the walkthrough before submission: the task explicitly requires explaining and changing it live.

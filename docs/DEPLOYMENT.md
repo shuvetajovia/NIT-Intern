@@ -10,6 +10,6 @@ The current Sites audience is owner-only. External reviewers cannot open it unti
 
 Use the credentials in README. Public access, if enabled, still presents the application's demo role login. Do not use real business or personal information.
 
-The source has a multi-commit Git history. The target public submission repository is https://github.com/shuvetajovia/NIT-Intern. GitHub publication is complete only after a successful authenticated push.
+The source has a multi-commit Git history. The public submission repository is https://github.com/shuvetajovia/NIT-Intern. The authenticated push of `main` succeeded on 28 November 2026.
 
-Automated verification covers benchmark arithmetic, unit conversion, role permissions, rollback, duplicate dispatch, overpayment, cancellation, concurrent writes and idempotency. A generated invoice PDF was rendered and visually checked. Full desktop/mobile browser QA and the mandatory recorded video remain separate from these automated checks.
+Automated verification covers benchmark arithmetic, unit conversion, role permissions, rollback, duplicate dispatch, overpayment, cancellation, concurrent writes and idempotency. A generated invoice PDF was rendered and visually checked. The benchmark was also exercised through the browser: purchase, production, a 390-pixel mobile salesman order, approval, invoice PDF download, dispatch, shortage rejection, payment, overhead revision and month-end reports. The UI showed 88 packets, INR 3,875 outstanding and INR 31.14 per packet. Final desktop layout verification is included in the final check. The mandatory recorded and uploaded demo video is still outstanding.
