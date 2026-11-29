@@ -23,15 +23,16 @@ export default {
               "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'",
           },
         });
-      if (url.pathname === "/health") return json({ ok: true });
+      if (url.pathname === "/health") return json({ ok: true, build: "origin-proxy-v2", origin: url.origin });
       if (!url.pathname.startsWith("/api/"))
         return new Response("Not found", { status: 404 });
       if (
         req.method === "POST" &&
         req.headers.get("origin") &&
-        req.headers.get("origin") !== url.origin
+        req.headers.get("origin") !== url.origin &&
+        !(Array.isArray(env.TRUSTED_ORIGINS) && env.TRUSTED_ORIGINS.includes(req.headers.get("origin")))
       )
-        return json({ error: "Origin rejected" }, 403);
+        return json({ error: `Origin rejected: received ${req.headers.get("origin")}; expected ${url.origin}. Check PUBLIC_ORIGIN and restart the server.` }, 403);
       const db = env.DB;
       if (url.pathname === "/api/login" && req.method === "POST") {
         const p = await req.json();

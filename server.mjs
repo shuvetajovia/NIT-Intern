@@ -2,7 +2,7 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync, mkdirSync } from "node:fs";
 import { createServer } from "node:http";
 import app from "./api.mjs";
-import { requestOrigin } from "./runtime.mjs";
+import { requestOrigin, trustedOrigins } from "./runtime.mjs";
 mkdirSync("data", { recursive: true });
 const sqlite = new DatabaseSync(process.env.DB_PATH || "data/factory.sqlite");
 sqlite.exec("PRAGMA journal_mode=WAL");
@@ -44,7 +44,7 @@ createServer(async (req, res) => {
         headers: req.headers,
         body: ["GET", "HEAD"].includes(req.method) ? undefined : body,
       }),
-      { DB, DEMO_PASSWORD: process.env.DEMO_PASSWORD },
+      { DB, DEMO_PASSWORD: process.env.DEMO_PASSWORD, TRUSTED_ORIGINS: trustedOrigins(req.headers.host, process.env, port) },
     );
     res.writeHead(result.status, Object.fromEntries(result.headers));
     res.end(Buffer.from(await result.arrayBuffer()));
@@ -53,5 +53,5 @@ createServer(async (req, res) => {
     res.end("Server error");
   }
 }).listen(port, "0.0.0.0", () =>
-  console.log(`SnackLedger: http://localhost:${port}`),
+  console.log(`SnackLedger: http://localhost:${port} | Public origin: ${requestOrigin(`localhost:${port}`, process.env, port)} | origin-proxy-v2`),
 );

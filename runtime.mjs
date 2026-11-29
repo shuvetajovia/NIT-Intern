@@ -6,3 +6,14 @@ export function requestOrigin(host, env = {}, port = 3000) {
   }
   return `http://${host}`;
 }
+
+// Forwarders may present a loopback origin to the local HTTP server.
+// Explicitly allow only this server's loopback port, never arbitrary forwarded headers.
+export function trustedOrigins(host, env = {}, port = 3000) {
+  return [...new Set([
+    requestOrigin(host, env, port),
+    `http://localhost:${port}`,
+    `http://127.0.0.1:${port}`,
+    `http://[::1]:${port}`,
+  ])];
+}
